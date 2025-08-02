@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Custom Properties */
+:root {
+  --background: #f3f4f9;
+  --primary: #424ec3;
+  --secondary: #8a93e8;
+}
+
+/* Hue Motion Background Animation */
+@keyframes hueMotion {
+  0% {
+    background: linear-gradient(45deg, var(--background), var(--primary), var(--secondary));
+    filter: hue-rotate(0deg);
+  }
+  25% {
+    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--background));
+    filter: hue-rotate(5deg);
+  }
+  50% {
+    background: linear-gradient(225deg, var(--secondary), var(--background), var(--primary));
+    filter: hue-rotate(10deg);
+  }
+  75% {
+    background: linear-gradient(315deg, var(--background), var(--primary), var(--secondary));
+    filter: hue-rotate(5deg);
+  }
+  100% {
+    background: linear-gradient(45deg, var(--background), var(--primary), var(--secondary));
+    filter: hue-rotate(0deg);
+  }
+}
+
+@keyframes hueMotionSubtle {
+  0% {
+    background: linear-gradient(45deg, var(--background) 0%, rgba(66, 78, 195, 0.1) 50%, rgba(138, 147, 232, 0.1) 100%);
+  }
+  25% {
+    background: linear-gradient(135deg, rgba(66, 78, 195, 0.1) 0%, rgba(138, 147, 232, 0.1) 50%, var(--background) 100%);
+  }
+  50% {
+    background: linear-gradient(225deg, rgba(138, 147, 232, 0.1) 0%, var(--background) 50%, rgba(66, 78, 195, 0.1) 100%);
+  }
+  75% {
+    background: linear-gradient(315deg, var(--background) 0%, rgba(66, 78, 195, 0.1) 50%, rgba(138, 147, 232, 0.1) 100%);
+  }
+  100% {
+    background: linear-gradient(45deg, var(--background) 0%, rgba(66, 78, 195, 0.1) 50%, rgba(138, 147, 232, 0.1) 100%);
+  }
+}
+
+/* Apply hue motion background */
+.hue-motion-bg {
+  background: var(--background);
+  background-size: 400% 400%;
+  animation: hueMotionSubtle 15s ease-in-out infinite;
+}
+
+.hue-motion-bg-intense {
+  background: linear-gradient(45deg, var(--background), var(--primary), var(--secondary));
+  background-size: 400% 400%;
+  animation: hueMotion 20s ease-in-out infinite;
+}
+
+/* Custom animations and effects */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes floatDelayed {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes hueShift {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(5deg);
+  }
+}
+
+@keyframes gradientText {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+/* Animation classes */
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatDelayed 8s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.animate-hue-shift {
+  animation: hueShift 10s ease-in-out infinite alternate;
+}
+
+.animate-gradient-text {
+  background: linear-gradient(-45deg, var(--primary), #5563ee, var(--secondary), var(--primary));
+  background-size: 400% 400%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientText 4s ease infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+/* Glassmorphism effect */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(66, 78, 195, 0.3);
+}
+
+/* Hover effects */
+.hover\:scale-102:hover {
+  transform: scale(1.02);
+}
+
+.hover\:shadow-glow:hover {
+  box-shadow: 0 0 20px rgba(66, 78, 195, 0.4), 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* 3D tilt effect */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.tilt-card:hover {
+  transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateZ(10px);
+}
+
+/* Fade in elements - initially hidden */
+.fade-in-element {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5563ee;
+}
+
+/* Ensure backdrop-filter works on supported browsers */
+@supports (backdrop-filter: blur(12px)) {
+  .glassmorphism {
+    backdrop-filter: blur(12px);
+  }
+}
+
+@supports not (backdrop-filter: blur(12px)) {
+  .glassmorphism {
+    background: rgba(255, 255, 255, 0.9);
+  }
+}
