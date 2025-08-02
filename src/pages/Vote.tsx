@@ -89,7 +89,7 @@ export default function PollPage() {
                 availability,
             })
             alert('Thanks for voting!')
-            navigate('/')
+            // navigate('/')
         } catch (error) {
             console.error(error)
             alert('Failed to submit response.')
